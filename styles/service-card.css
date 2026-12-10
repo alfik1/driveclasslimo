@@ -1,0 +1,57 @@
+.service-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgb(201 162 75 / 0.3);
+  border-radius: 2px;
+  background: var(--color-black);
+  color: var(--color-white);
+  text-align: center;
+  transition: border-color 0.3s;
+}
+
+.service-card:hover {
+  border-color: var(--color-gold);
+}
+
+.service-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.5rem 1.5rem 1.75rem;
+}
+
+.service-card-title {
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+}
+
+/* Short gold line under the card title */
+.service-card-title::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  margin: 1.1rem auto 0;
+  background: var(--color-gold);
+}
+
+.service-card-text {
+  max-width: 34ch;
+  margin-block: 1rem 1.75rem;
+  color: rgb(255 255 255 / 0.85);
+}
+
+.service-card-content > a {
+  margin-top: auto;
+}
+
+.service-card-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+
+.service-card-image {
+  object-fit: cover;
+  object-position: center 70%;
+}

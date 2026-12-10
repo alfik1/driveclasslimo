@@ -1,0 +1,29 @@
+.rate-banner {
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+  border-block: 1px solid rgb(201 162 75 / 0.45);
+  background: var(--color-black);
+  color: var(--color-white);
+  text-align: center;
+}
+
+.rate-banner-title {
+  font-size: clamp(1.9rem, 4.6vw, 3.75rem);
+}
+
+.rate-banner-title::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 2px;
+  margin: 1.75rem auto 0;
+  background: var(--color-gold);
+}
+
+.rate-banner-text {
+  margin-top: 1.5rem;
+  color: var(--color-gold);
+  font-size: clamp(0.85rem, 1.6vw, 1rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}

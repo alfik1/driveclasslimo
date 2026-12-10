@@ -1,0 +1,14 @@
+[
+  {
+    "Request ID": "00000000-0000-4000-8000-000000000001",
+    "Event": "email_submitted",
+    "Channel": "email",
+    "Service": "Airport transfer",
+    "Vehicle": "Standard sedan",
+    "Pickup Location": "Example pickup",
+    "Drop-off Location": "Example destination",
+    "Pickup Date": "2030-12-15",
+    "Pickup Time": "14:30",
+    "Passengers": 2
+  }
+]

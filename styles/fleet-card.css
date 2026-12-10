@@ -1,0 +1,104 @@
+.fleet-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 2px;
+  background: var(--color-white);
+  transition: border-color 0.3s;
+}
+
+.fleet-card:hover {
+  border-color: var(--color-gold);
+}
+
+.fleet-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--color-mist);
+}
+
+.fleet-card-image {
+  object-fit: cover;
+  object-position: center;
+}
+
+.fleet-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.25rem;
+}
+
+.fleet-card-name {
+  font-size: 1.4rem;
+}
+
+.fleet-card-text {
+  margin-block: 0.6rem 1rem;
+  color: var(--color-grey);
+}
+
+.fleet-card-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: auto;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.fleet-card-specs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.fleet-card-cta {
+  margin-top: 1.25rem;
+  padding: 0.9rem;
+  border: 1px solid var(--color-black);
+  border-radius: 999px;
+  background: var(--color-black);
+  color: var(--color-white);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.fleet-card-cta:hover {
+  border-color: var(--color-gold-light);
+  background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold) 50%, var(--color-gold-dark));
+  box-shadow: 0 8px 24px rgb(201 162 75 / 0.35);
+  color: var(--color-black);
+}
+
+/* Small photos under the large one */
+.fleet-gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4rem;
+  padding: 0.6rem 1.25rem 0;
+}
+
+.fleet-gallery-thumbs button {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 2px;
+  background: var(--color-mist);
+  opacity: 0.65;
+}
+
+.fleet-gallery-thumbs button:hover {
+  opacity: 1;
+}
+
+.fleet-gallery-thumbs button[aria-pressed="true"] {
+  border-color: var(--color-gold);
+  opacity: 1;
+}

@@ -1,0 +1,702 @@
+/* ---------- Booking panel (full screen) ---------- */
+.bk-dialog {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background:
+    radial-gradient(ellipse at 90% -10%, rgb(201 162 75 / 0.16), transparent 55%),
+    radial-gradient(ellipse at 0% 100%, rgb(201 162 75 / 0.08), transparent 50%),
+    var(--color-black);
+  color: var(--color-white);
+  overscroll-behavior: contain;
+  opacity: 0;
+  transition:
+    opacity 0.45s ease,
+    overlay 0.45s allow-discrete,
+    display 0.45s allow-discrete;
+}
+
+.bk-dialog[open] {
+  opacity: 1;
+}
+
+@starting-style {
+  .bk-dialog[open] {
+    opacity: 0;
+  }
+}
+
+.bk-dialog::backdrop {
+  background: var(--color-black);
+}
+
+.bk-dialog-inner {
+  min-height: 100%;
+  padding-bottom: 3rem;
+}
+
+.bk-dialog-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 104px;
+  border-bottom: 1px solid rgb(201 162 75 / 0.3);
+}
+
+.bk-dialog-head {
+  padding-block: clamp(1.5rem, 4vh, 2.75rem) clamp(1.25rem, 3vh, 2rem);
+}
+
+/* Slide-up entrance, one block after the other */
+.bk-dialog .bk-rise {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.bk-dialog[open] .bk-rise {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 110ms + 200ms);
+}
+
+@starting-style {
+  .bk-dialog[open] .bk-rise {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+.bk-eyebrow {
+  color: var(--color-gold);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.bk-title {
+  margin-top: 0.75rem;
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  font-style: italic;
+}
+
+.bk-intro {
+  max-width: 52ch;
+  margin-top: 0.75rem;
+  color: rgb(255 255 255 / 0.7);
+}
+
+/* ---------- Form ---------- */
+.bk {
+  color: var(--color-white);
+}
+
+.bk-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* The booking page shows the same form on black */
+.page-sections-booking {
+  background: radial-gradient(ellipse at 90% 0%, rgb(201 162 75 / 0.14), transparent 55%), var(--color-black);
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.bk-progress {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+
+.bk-progress li {
+  position: relative;
+  flex: 1;
+  padding-top: 1.1rem;
+}
+
+/* Gold line that fills while you move forward */
+.bk-progress li::before,
+.bk-progress li::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  border-radius: 3px;
+}
+
+.bk-progress li::before {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.bk-progress li::after {
+  background: linear-gradient(90deg, var(--color-gold-dark), var(--color-gold-light));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+[dir="rtl"] .bk-progress li::after {
+  transform-origin: right;
+}
+
+.bk-progress li:not([data-state="todo"])::after {
+  transform: scaleX(1);
+}
+
+.bk-progress button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgb(255 255 255 / 0.5);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.bk-progress button:disabled {
+  cursor: default;
+}
+
+.bk-progress-dot {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 50%;
+  font-size: 0.8rem;
+  letter-spacing: 0;
+  transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+}
+
+.bk-progress li[data-state="active"] button,
+.bk-progress li[data-state="done"] button {
+  color: var(--color-white);
+}
+
+.bk-progress li[data-state="active"] .bk-progress-dot {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  box-shadow: 0 0 0 4px rgb(201 162 75 / 0.18);
+}
+
+.bk-progress li[data-state="done"] .bk-progress-dot {
+  border-color: var(--color-gold);
+  background: var(--color-gold);
+  color: var(--color-black);
+}
+
+.bk-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.bk-step {
+  min-width: 0;
+  border: 0;
+  animation: bk-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.bk-step[hidden] {
+  display: none;
+}
+
+@keyframes bk-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.bk-step legend {
+  margin-bottom: 1rem;
+  color: var(--color-gold);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* ---------- Choice cards ---------- */
+.bk-cards {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.bk-cards-service {
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+}
+
+.bk-cards-car {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.bk-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.15rem;
+  overflow: hidden;
+  border: 1px solid rgb(201 162 75 / 0.25);
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.015));
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.25s, background-color 0.25s, box-shadow 0.35s;
+}
+
+.bk-card:hover {
+  transform: translateY(-3px);
+  border-color: rgb(201 162 75 / 0.7);
+}
+
+.bk-card:has(input:checked) {
+  border-color: var(--color-gold);
+  background: linear-gradient(160deg, rgb(201 162 75 / 0.22), rgb(201 162 75 / 0.05));
+  box-shadow: 0 0 0 1px var(--color-gold), 0 14px 36px rgb(201 162 75 / 0.18);
+}
+
+.bk-card:has(input:focus-visible) {
+  outline: 2px solid var(--color-gold-light);
+  outline-offset: 3px;
+}
+
+/* Gold tick on the chosen card */
+.bk-card::after {
+  content: "";
+  position: absolute;
+  inset: 0.75rem 0.75rem auto auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7'/%3E%3C/svg%3E") center / 14px no-repeat,
+    var(--color-gold);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.25s, transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+[dir="rtl"] .bk-card::after {
+  inset: 0.75rem auto auto 0.75rem;
+}
+
+.bk-card:has(input:checked)::after {
+  opacity: 1;
+  transform: none;
+}
+
+.bk-card-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 0.5rem;
+  place-items: center;
+  border: 1px solid rgb(201 162 75 / 0.5);
+  border-radius: 50%;
+  color: var(--color-gold);
+}
+
+.bk-card-title {
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.bk-card-note {
+  color: rgb(255 255 255 / 0.62);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.bk-card-car {
+  padding: 0 0 1rem;
+}
+
+.bk-card-car .bk-card-title,
+.bk-card-car .bk-card-note {
+  padding-inline: 1rem;
+}
+
+.bk-card-photo {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 0.6rem;
+  overflow: hidden;
+  background: var(--color-graphite);
+}
+
+.bk-card-photo img {
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.bk-card:hover .bk-card-photo img {
+  transform: scale(1.07);
+}
+
+/* ---------- Fields ---------- */
+.bk-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.bk-field {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+
+.bk-field-wide {
+  grid-column: 1 / -1;
+}
+
+.bk-field > span:first-child {
+  color: rgb(255 255 255 / 0.7);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.bk-input {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 56px;
+  padding-inline: 1rem;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.05);
+  color: var(--color-gold);
+  transition: border-color 0.25s, background-color 0.25s, box-shadow 0.25s;
+}
+
+.bk-input:hover {
+  border-color: rgb(201 162 75 / 0.6);
+}
+
+.bk-input:focus-within {
+  border-color: var(--color-gold);
+  background: rgb(201 162 75 / 0.08);
+  box-shadow: 0 0 0 4px rgb(201 162 75 / 0.16);
+}
+
+.bk-input svg {
+  flex-shrink: 0;
+}
+
+.bk-input input {
+  flex: 1;
+  min-width: 0;
+  min-height: 54px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-white);
+  color-scheme: dark;
+}
+
+.bk-input input::placeholder {
+  color: rgb(255 255 255 / 0.42);
+}
+
+/* Missing fields: gold frame and a short shake, no other colour */
+.bk-field[data-invalid] .bk-input {
+  border-color: var(--color-gold-light);
+  box-shadow: 0 0 0 3px rgb(226 201 130 / 0.3);
+  animation: bk-shake 0.4s;
+}
+
+@keyframes bk-shake {
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.bk-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.bk-stepper button {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid var(--color-gold);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-gold);
+  font-size: 1.5rem;
+  line-height: 1;
+  transition: background-color 0.2s, color 0.2s, opacity 0.2s;
+}
+
+.bk-stepper button:hover:not(:disabled) {
+  background: var(--color-gold);
+  color: var(--color-black);
+}
+
+.bk-stepper button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.bk-stepper output {
+  min-width: 2ch;
+  font-size: 1.6rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.bk-stepper small {
+  color: rgb(255 255 255 / 0.55);
+  font-size: 0.82rem;
+}
+
+/* ---------- Messages and buttons ---------- */
+.bk-error,
+.bk-sent {
+  margin-top: 1.25rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--color-gold);
+  border-radius: 14px;
+  background: rgb(201 162 75 / 0.12);
+  font-size: 0.92rem;
+}
+
+.bk-sent a {
+  color: var(--color-gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.bk-next,
+.bk-email,
+.bk-back {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 56px;
+  padding: 0.8rem 1.75rem;
+  overflow: hidden;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: transform 0.25s, box-shadow 0.3s, background-color 0.25s, color 0.25s;
+}
+
+.bk-next {
+  border: 1px solid var(--color-gold-light);
+  background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold) 50%, var(--color-gold-dark));
+  color: var(--color-black);
+  box-shadow: 0 10px 30px rgb(201 162 75 / 0.3);
+}
+
+.bk-next::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.8s;
+}
+
+.bk-next:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px rgb(201 162 75 / 0.5);
+}
+
+.bk-next:hover::after {
+  transform: translateX(120%);
+}
+
+.bk-email,
+.bk-back {
+  border: 1px solid rgb(201 162 75 / 0.7);
+  background: transparent;
+  color: var(--color-white);
+}
+
+.bk-email:hover,
+.bk-back:hover {
+  background: rgb(201 162 75 / 0.16);
+  color: var(--color-gold-light);
+}
+
+.bk-back {
+  padding-inline: 1.4rem;
+  border-color: rgb(255 255 255 / 0.25);
+}
+
+.bk-actions button:disabled {
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+
+[dir="rtl"] .bk-arrow {
+  transform: scaleX(-1);
+}
+
+/* ---------- Live summary ---------- */
+.bk-summary {
+  position: sticky;
+  top: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgb(201 162 75 / 0.45);
+  border-radius: 20px;
+  background: linear-gradient(170deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.02));
+  box-shadow: 0 30px 70px rgb(0 0 0 / 0.5);
+}
+
+.bk-summary-photo {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--color-graphite);
+}
+
+.bk-summary-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgb(0 0 0 / 0.7), transparent 55%);
+}
+
+.bk-summary-photo img {
+  object-fit: cover;
+  animation: visual-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.bk-summary-title {
+  padding: 1.1rem 1.4rem 0.4rem;
+  color: var(--color-gold);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.bk-summary dl {
+  padding: 0 1.4rem 1.2rem;
+}
+
+.bk-summary dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.bk-summary dl > div:last-child {
+  border-bottom: 0;
+}
+
+.bk-summary dt {
+  flex-shrink: 0;
+  color: rgb(255 255 255 / 0.55);
+  font-size: 0.82rem;
+}
+
+.bk-summary dd {
+  min-width: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.bk-summary dd[data-empty] {
+  color: rgb(255 255 255 / 0.35);
+  font-weight: 400;
+}
+
+@media (max-width: 1023px) {
+  .bk-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bk-summary {
+    position: static;
+  }
+
+  .bk-summary-photo {
+    aspect-ratio: 21 / 9;
+  }
+}
+
+@media (max-width: 639px) {
+  .bk-dialog-top {
+    min-height: 84px;
+  }
+
+  .bk-dialog .header-menu-label {
+    display: none;
+  }
+
+  .bk-progress-name {
+    display: none;
+  }
+
+  .bk-progress li[data-state="active"] .bk-progress-name {
+    display: inline;
+  }
+
+  .bk-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bk-cards-service {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bk-cards-car {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bk-actions > * {
+    flex: 1 1 100%;
+  }
+
+  .bk-actions .bk-back {
+    order: 2;
+    flex-basis: auto;
+  }
+}

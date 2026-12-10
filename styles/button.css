@@ -1,0 +1,97 @@
+/* Premium pill buttons: gold gradient with a light sweep */
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 54px;
+  padding: 0.8rem 2.25rem;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.35s,
+    background-color 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Light that sweeps across the button on hover */
+.button-gold::after,
+.button-black::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.5) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.8s;
+  pointer-events: none;
+}
+
+.button-gold:hover::after,
+.button-black:hover::after {
+  transform: translateX(120%);
+}
+
+.button-gold {
+  border-color: var(--color-gold-light);
+  background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold) 50%, var(--color-gold-dark));
+  color: var(--color-black);
+  box-shadow: 0 8px 26px rgb(201 162 75 / 0.32);
+}
+
+.button-gold:hover {
+  box-shadow: 0 12px 38px rgb(201 162 75 / 0.55);
+}
+
+.button-black {
+  border-color: rgb(201 162 75 / 0.55);
+  background: linear-gradient(160deg, #262626, var(--color-black));
+  color: var(--color-white);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.3);
+}
+
+.button-black:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold-light);
+}
+
+.button-outline-light {
+  border-color: var(--color-gold);
+  background: transparent;
+  color: var(--color-white);
+}
+
+.button-outline-light:hover {
+  background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold) 50%, var(--color-gold-dark));
+  color: var(--color-black);
+  box-shadow: 0 10px 30px rgb(201 162 75 / 0.4);
+}
+
+.button-outline-dark {
+  border-color: var(--color-black);
+  background: transparent;
+  color: var(--color-black);
+}
+
+.button-outline-dark:hover {
+  border-color: var(--color-gold);
+  background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold) 50%, var(--color-gold-dark));
+  box-shadow: 0 10px 30px rgb(201 162 75 / 0.35);
+}

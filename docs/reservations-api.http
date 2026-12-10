@@ -1,0 +1,58 @@
+### Send a reservation request. Requires configured server-side Resend credentials.
+POST http://localhost:3000/api/reservations
+Origin: http://localhost:3000
+Content-Type: application/json
+
+{
+  "requestId": "f3dad4c5-e70c-4bee-9bf7-a5571f781a06",
+  "tripType": "airport",
+  "vehicleId": "standard-sedan",
+  "phone": "+966567298661",
+  "pickup": "Riyadh Airport (RUH)",
+  "dropoff": "Riyadh city centre",
+  "date": "2030-12-15",
+  "time": "14:30",
+  "passengers": 2,
+  "website": ""
+}
+
+### Contract
+# 200 { "ok": true }                       Resend accepted the email (not a confirmed booking).
+# 400 { "error": "invalid_request", "fields": [...] }  Invalid JSON or field values.
+# 403 { "error": "forbidden" }            Missing/mismatched Origin, cross-site request, or filled honeypot.
+# 413 { "error": "payload_too_large" }    Body larger than 8 KiB.
+# 415 { "error": "unsupported_media_type" } Non-JSON input.
+# 503 { "error": "email_unavailable" }    Missing server configuration.
+# 502 { "error": "email_failed" }         Resend rejected the request or returned an invalid response.
+# 504 { "error": "email_timeout" }        Resend did not respond within 10 seconds.
+# GET and other unsupported methods return 405.
+# Recipient is fixed to info@driveclasslimo.com. Unknown payload keys are ignored.
+# Retries must keep requestId and all reservation fields unchanged; edited details need a new requestId.
+# Pickup time is local to the pickup location. There is no automatic time-zone conversion.
+# Optional channel: "email" (default) or "whatsapp".
+# WhatsApp requests return 200 after validation, schedule optional Analytics syncing,
+# and do not send an email. This records a handoff only, not a sent WhatsApp message.
+# Email Analytics syncing is scheduled only after Resend accepts the email.
+# Zoho configuration/failures never alter the reservation response.
+# Optional phone: a string up to 40 characters with 7–15 digits, an optional leading +,
+# spaces, parentheses, hyphens or periods. Arabic/Persian digits are normalized.
+# Phone is included in emails and WhatsApp messages; it is excluded from Analytics rows
+# and browser tracking events. Omitted/empty phone remains accepted.
+
+### Record a WhatsApp handoff (does not send email or WhatsApp messages).
+POST http://localhost:3000/api/reservations
+Origin: http://localhost:3000
+Content-Type: application/json
+
+{
+  "requestId": "b2fd2f39-815d-4e75-8f40-62ab741722a4",
+  "channel": "whatsapp",
+  "tripType": "airport",
+  "vehicleId": "standard-sedan",
+  "pickup": "Riyadh Airport (RUH)",
+  "dropoff": "Riyadh city centre",
+  "date": "2030-12-15",
+  "time": "14:30",
+  "passengers": 2,
+  "website": ""
+}

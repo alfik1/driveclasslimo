@@ -1,0 +1,5 @@
+$kind: collection
+name: Reservation email
+description: Trip-only reservation API checks. Run locally without Resend credentials; no email should be sent.
+variables:
+  base_url: http://127.0.0.1:3000

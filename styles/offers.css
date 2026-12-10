@@ -1,0 +1,19 @@
+.offers {
+  padding-bottom: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+.offers-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+.offers-full {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 767px) {
+  .offers-grid {
+    grid-template-columns: 1fr;
+  }
+}

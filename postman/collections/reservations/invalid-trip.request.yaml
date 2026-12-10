@@ -1,0 +1,21 @@
+$kind: http-request
+name: Reject invalid trip
+method: POST
+url: '{{base_url}}/api/reservations'
+headers:
+  Origin: '{{base_url}}'
+  Content-Type: application/json
+body:
+  type: json
+  content: '{}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |
+      pm.test('Invalid trip returns 400', () => pm.response.to.have.status(400));
+      pm.test('Validation identifies missing trip fields', () => {
+        const data = pm.response.json();
+        pm.expect(data.error).to.equal('invalid_request');
+        pm.expect(data.fields).to.include('pickup');
+        pm.expect(data.fields).to.include('dropoff');
+      });

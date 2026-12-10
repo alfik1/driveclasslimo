@@ -1,0 +1,52 @@
+.page-hero {
+  padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 7vw, 5rem);
+  border-bottom: 1px solid var(--color-gold);
+  background: radial-gradient(ellipse at 85% 0%, var(--color-graphite), var(--color-black) 65%);
+  color: var(--color-white);
+}
+
+.page-hero-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+  color: var(--color-grey-light);
+  font-size: 0.875rem;
+}
+
+.page-hero-crumbs li + li::before {
+  content: "/";
+  margin-inline: 0.6rem;
+}
+
+.page-hero-crumbs a:hover {
+  color: var(--color-gold);
+}
+
+.page-hero-title {
+  max-width: 18ch;
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  overflow-wrap: anywhere;
+}
+
+.page-hero-title::before {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 2px;
+  margin-bottom: 1.5rem;
+  background: var(--color-gold);
+}
+
+.page-hero-intro {
+  max-width: 56ch;
+  margin-top: 1.25rem;
+  color: rgb(255 255 255 / 0.88);
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+}
+
+@media (max-width: 479px) {
+  .page-hero-title {
+    font-size: clamp(1.6rem, 9vw, 2.25rem);
+    letter-spacing: 0.04em;
+  }
+}

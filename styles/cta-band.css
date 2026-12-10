@@ -1,0 +1,26 @@
+.cta-band {
+  padding-block: clamp(3rem, 7vw, 5rem);
+  border-block: 1px solid rgb(201 162 75 / 0.45);
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.cta-band-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.cta-band-text {
+  margin-top: 0.75rem;
+  color: rgb(255 255 255 / 0.85);
+  font-size: 1.1rem;
+}
+
+.cta-band-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}

@@ -1,0 +1,43 @@
+.plate-tag-plate {
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+  border: 1px solid var(--color-gold);
+  border-radius: 2px;
+  background: rgb(0 0 0 / 0.55);
+  color: var(--color-gold);
+  backdrop-filter: blur(6px);
+}
+
+.plate-tag-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 0.45rem;
+  border-left: 1px solid var(--color-gold);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+
+.plate-tag-body {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 1rem 0.55rem;
+}
+
+.plate-tag-top {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.plate-tag-main {
+  color: var(--color-white);
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  letter-spacing: 0.08em;
+}

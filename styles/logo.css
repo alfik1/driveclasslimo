@@ -1,0 +1,28 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Large logo. "lighten" removes the black box around the picture on the black bars. */
+.logo-image {
+  width: auto;
+  height: clamp(60px, 6.2vw, 88px);
+  max-width: min(300px, 52vw);
+  object-fit: contain;
+  mix-blend-mode: lighten;
+}
+
+.footer .logo-image {
+  height: clamp(76px, 8vw, 108px);
+}
+
+@media (max-width: 767px) {
+  .logo-image {
+    height: 60px;
+  }
+
+  .footer .logo-image {
+    height: 76px;
+  }
+}
