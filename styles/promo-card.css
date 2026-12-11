@@ -38,6 +38,12 @@
   object-position: center 65%;
 }
 
+/* Riyadh, Dammam, Al Khobar and airport cards: the whole car stays visible */
+.promo-card-default .promo-card-image {
+  object-fit: contain;
+  object-position: center 45%;
+}
+
 /* Keeps the text readable on any photo */
 .promo-card::after {
   content: "";

@@ -1,5 +1,5 @@
 /** English text of the home page. */
-import { HOME_PHOTOS, SLIDER_PHOTOS } from "../../images";
+import { HOME_PHOTOS, OCCASION_PHOTOS, SLIDER_PHOTOS } from "../../images";
 import type { HomeContent } from "../types";
 
 const home: HomeContent = {
@@ -43,10 +43,10 @@ const home: HomeContent = {
     label: "Our services",
     items: [
       { title: "Airport transfers", text: "Meet and greet, flight tracking and a calm ride from the terminal.", page: "airport", image: HOME_PHOTOS.airport },
-      { title: "Corporate chauffeur", text: "Reliable rides for executives, teams and guests.", page: "corporate", image: HOME_PHOTOS.corporate },
-      { title: "VIP transportation", text: "Discreet, white-glove travel for important guests.", page: "vip", image: HOME_PHOTOS.vip },
-      { title: "Chauffeur in Riyadh", text: "Private driver for airport, business and city travel.", page: "riyadh", image: HOME_PHOTOS.riyadh },
-      { title: "Dammam and Al Khobar", text: "Luxury car with driver across the Eastern Province.", page: "dammam", image: HOME_PHOTOS.dammam },
+      { title: "Corporate chauffeur", text: "Reliable rides for executives, teams and guests.", page: "corporate", image: OCCASION_PHOTOS.corporate },
+      { title: "VIP transportation", text: "Discreet, white-glove travel for important guests.", page: "vip", image: OCCASION_PHOTOS.vip },
+      { title: "Chauffeur in Riyadh", text: "Private driver for airport, business and city travel.", page: "riyadh", image: OCCASION_PHOTOS.riyadh },
+      { title: "Dammam and Al Khobar", text: "Luxury car with driver across the Eastern Province.", page: "dammam", image: OCCASION_PHOTOS.dammam },
       { title: "GCC road transfers", text: "One vehicle from your Saudi pickup to Qatar, Bahrain, UAE, Kuwait or Oman.", page: "gcc", image: SLIDER_PHOTOS.gcc.all },
     ],
   },

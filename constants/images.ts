@@ -41,28 +41,36 @@ export const IMAGES = {
  * Written as "folder/file name" inside public/cars, without .jpg / .png / .webp
  */
 export const HOME_PHOTOS = {
-  // City and airport cards
-  riyadh: "bussinesssedan/b2",
-  dammam: "luxurysedan/sedan5",
+  // City and airport cards ("Riyadh" and "Dammam" are the two big cards)
+  riyadh: "standerdsedan/k1",
+  dammam: "bussinesssedan/b4",
   khobar: "luxurysuv/suv2",
   airport: "luxurysuv/suv3",
 
   // "Executive and VIP travel" cards
   corporate: "bussinesssedan/b1",
-  vip: "bussinesssedan/b2",
-  fleet: "bussinesssedan/b3",
+  vip: "bussinesssedan/b4",
+  fleet: "bussinesssedan/b7",
+} as const;
+
+/** Photos of the "A Chauffeur for Every Occasion" cards (the Airport and GCC cards keep the photos above) */
+export const OCCASION_PHOTOS = {
+  corporate: "bussinesssedan/b4",
+  vip: "bussinesssedan/b10",
+  riyadh: "bussinesssedan/b1",
+  dammam: "luxurysedan/sedan4",
 } as const;
 
 /** Photos of the two auto scrolling sliders on the home page */
 export const SLIDER_PHOTOS = {
   // "Beyond borders" card: one slide for each GCC route
   gcc: {
-    all: "gmc/gmc2",
-    qatar: "luxurysedan/sedan1",
-    bahrain: "luxurysedan/sedan2",
-    uae: "luxurysedan/sedan3",
-    kuwait: "luxurysedan/sedan4",
-    oman: "luxurysedan/sedan5",
+    all: "gmc/gmc1",
+    qatar: "gmc/gmc2",
+    bahrain: "luxurysuv/suv1",
+    uae: "luxurysuv/suv2",
+    kuwait: "luxurysuv/suv3",
+    oman: "luxurysuv/suv4",
   },
   // Full-width slider
   showcase: {

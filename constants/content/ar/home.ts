@@ -1,5 +1,5 @@
 /** النص العربي للصفحة الرئيسية. */
-import { HOME_PHOTOS, SLIDER_PHOTOS } from "../../images";
+import { HOME_PHOTOS, OCCASION_PHOTOS, SLIDER_PHOTOS } from "../../images";
 import type { HomeContent } from "../types";
 
 const home: HomeContent = {
@@ -43,10 +43,10 @@ const home: HomeContent = {
     label: "خدماتنا",
     items: [
       { title: "توصيل المطار", text: "استقبال شخصي ومتابعة للرحلة وتوصيل هادئ من الصالة.", page: "airport", image: HOME_PHOTOS.airport },
-      { title: "سائق للشركات", text: "رحلات موثوقة للمدراء والفرق والضيوف.", page: "corporate", image: HOME_PHOTOS.corporate },
-      { title: "نقل كبار الشخصيات", text: "سفر راقٍ وبخصوصية تامة للضيوف المهمين.", page: "vip", image: HOME_PHOTOS.vip },
-      { title: "سائق خاص في الرياض", text: "سائق خاص للمطار والأعمال والتنقل داخل المدينة.", page: "riyadh", image: HOME_PHOTOS.riyadh },
-      { title: "الدمام والخبر", text: "سيارة فاخرة مع سائق في المنطقة الشرقية.", page: "dammam", image: HOME_PHOTOS.dammam },
+      { title: "سائق للشركات", text: "رحلات موثوقة للمدراء والفرق والضيوف.", page: "corporate", image: OCCASION_PHOTOS.corporate },
+      { title: "نقل كبار الشخصيات", text: "سفر راقٍ وبخصوصية تامة للضيوف المهمين.", page: "vip", image: OCCASION_PHOTOS.vip },
+      { title: "سائق خاص في الرياض", text: "سائق خاص للمطار والأعمال والتنقل داخل المدينة.", page: "riyadh", image: OCCASION_PHOTOS.riyadh },
+      { title: "الدمام والخبر", text: "سيارة فاخرة مع سائق في المنطقة الشرقية.", page: "dammam", image: OCCASION_PHOTOS.dammam },
       { title: "النقل البري الخليجي", text: "سيارة واحدة من مكان انطلاقك في السعودية إلى قطر أو البحرين أو الإمارات أو الكويت أو عُمان.", page: "gcc", image: SLIDER_PHOTOS.gcc.all },
     ],
   },
