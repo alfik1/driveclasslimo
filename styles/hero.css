@@ -190,8 +190,33 @@
     align-items: flex-end;
   }
 
+  /* Video fills the top of the hero; only the empty sides are cropped, the whole car stays visible */
+  .hero-video {
+    inset: 0 0 auto 0;
+    height: 66vw;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Soft fade from the video into the black page, so the text sits on the video */
+  .hero::before,
+  [dir="rtl"] .hero::before {
+    background: linear-gradient(
+      180deg,
+      transparent 0,
+      transparent 38vw,
+      rgb(0 0 0 / 0.55) 52vw,
+      var(--color-black) 68vw
+    );
+  }
+
+  /* Text starts inside the lower part of the video */
+  .hero-copy {
+    padding-top: 40vw;
+  }
+
   .hero-title {
-    max-width: 10ch;
+    max-width: 14ch;
   }
 
   .hero-book {
