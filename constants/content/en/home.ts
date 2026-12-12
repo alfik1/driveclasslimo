@@ -207,7 +207,7 @@ const home: HomeContent = {
       imageAlt: "Black luxury SUV for airport transfers in Riyadh and Dammam",
     },
   ],
-  moreTitle: "Executive and VIP travel",
+   moreTitle: "Executive and business travel",
   more: [
     {
       title: "Corporate chauffeur",
@@ -217,10 +217,10 @@ const home: HomeContent = {
       image: HOME_PHOTOS.corporate,
     },
     {
-      title: "VIP transportation",
-      text: "VIP transport with a private chauffeur and a planned schedule.",
-      cta: "VIP service",
-      page: "vip",
+      title: "GCC cross-border",
+      text: "One chauffeur and one vehicle by road, from pickup to destination across the GCC.",
+      cta: "GCC routes",
+      page: "gcc",
       image: HOME_PHOTOS.vip,
     },
     {

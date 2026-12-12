@@ -199,10 +199,10 @@ const home: HomeContent = {
       imageAlt: "سيارة دفع رباعي فاخرة لتوصيل مطار الرياض والدمام",
     },
   ],
-  moreTitle: "للأعمال وكبار الشخصيات",
+   moreTitle: "للأعمال والسفر التنفيذي",
   more: [
     { title: "نقل الشركات", text: "نقل الموظفين والضيوف والوفود.", cta: "خدمة الشركات", page: "corporate", image: HOME_PHOTOS.corporate },
-    { title: "كبار الشخصيات", text: "سائق خاص وبرنامج متفق عليه مسبقاً.", cta: "خدمة VIP", page: "vip", image: HOME_PHOTOS.vip },
+    { title: "بين دول الخليج", text: "سائق خاص وسيارة واحدة برّاً، من مكان الانطلاق حتى الوصول بين دول الخليج.", cta: "مسارات الخليج", page: "gcc", image: HOME_PHOTOS.vip },
     { title: "أسطولنا", text: "سيدان ودفع رباعي وفان، جميعها مع سائق.", cta: "شاهد السيارات", page: "fleet", image: HOME_PHOTOS.fleet },
   ],
   carousel: {
